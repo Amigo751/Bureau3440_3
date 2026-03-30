@@ -1,0 +1,866 @@
+﻿<Window x:Class="Bureau3440_3.View.window.Menu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Bureau3440_3.View.window"
+        mc:Ignorable="d"
+                Title="Menu" Height="1150" Width="1200" Cursor="">
+	<Window.Resources>
+		<!-- Цветовая схема: серо-черно-синяя -->
+		<Color x:Key="DarkColor">#1A1A2E</Color>
+		<Color x:Key="MediumDarkColor">#16213E</Color>
+		<Color x:Key="AccentColor">#0F3460</Color>
+		<Color x:Key="LightAccentColor">#1A4D8C</Color>
+		<Color x:Key="BlueAccentColor">#2A6F9C</Color>
+		<Color x:Key="GrayColor">#6C757D</Color>
+		<Color x:Key="LightGrayColor">#ADB5BD</Color>
+		<Color x:Key="WhiteColor">#E9ECEF</Color>
+
+		<SolidColorBrush x:Key="DarkBrush" Color="#1A1A2E"/>
+		<SolidColorBrush x:Key="MediumDarkBrush" Color="#16213E"/>
+		<SolidColorBrush x:Key="AccentBrush" Color="#0F3460"/>
+		<SolidColorBrush x:Key="LightAccentBrush" Color="#1A4D8C"/>
+		<SolidColorBrush x:Key="BlueAccentBrush" Color="#2A6F9C"/>
+		<SolidColorBrush x:Key="GrayBrush" Color="#6C757D"/>
+		<SolidColorBrush x:Key="LightGrayBrush" Color="#ADB5BD"/>
+		<SolidColorBrush x:Key="WhiteBrush" Color="#E9ECEF"/>
+		<SolidColorBrush x:Key="SemiTransparentBrush" Color="#33FFFFFF"/>
+		<SolidColorBrush x:Key="HoverBrush" Color="#2A6F9C"/>
+
+		<!-- Стиль для кнопки-гамбургер -->
+		<Style x:Key="HamburgerButtonStyle" TargetType="ToggleButton">
+			<Setter Property="Width" Value="50"/>
+			<Setter Property="Height" Value="50"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="FontSize" Value="24"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="ToggleButton">
+						<Border Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+							<TextBlock x:Name="HamburgerIcon"
+                                       Text="&#xE700;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="24"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsChecked" Value="True">
+								<Setter TargetName="HamburgerIcon" Property="Text" Value="&#xE711;"/>
+							</Trigger>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+		<!-- Стиль для кнопки-->
+		<Style x:Key="MenuButtonStyle" TargetType="Button">
+			<Setter Property="Height" Value="55"/>
+			<Setter Property="Background" Value="{StaticResource MediumDarkBrush}"/>
+			<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="8">
+							<Grid>
+								<Grid.ColumnDefinitions>
+
+									<ColumnDefinition Width="*"/>
+								</Grid.ColumnDefinitions>
+
+								<TextBlock Grid.Column="0"
+                           Text="{TemplateBinding Tag}"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="20"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource BlueAccentBrush}"/>
+
+								<TextBlock Grid.Column="1"
+                           Text="{TemplateBinding Content}"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Center"
+                           Margin="5,0,0,0"/>
+							</Grid>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+								<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+							</Trigger>
+							<Trigger Property="IsPressed" Value="True">
+								<Setter Property="Background" Value="{StaticResource LightAccentBrush}"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Стиль для кнопок меню (в выпадающем меню) -->
+		<Style x:Key="DropdownMenuButtonStyle" TargetType="Button">
+			<Setter Property="Height" Value="45"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+							<Grid Margin="12,0">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="30"/>
+									<ColumnDefinition Width="*"/>
+								</Grid.ColumnDefinitions>
+
+								<TextBlock Grid.Column="0"
+                                           Text="{TemplateBinding Tag}"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="18"
+                                           Foreground="{StaticResource BlueAccentBrush}"/>
+
+								<TextBlock Grid.Column="1"
+                                           Text="{TemplateBinding Content}"
+                                           HorizontalAlignment="Left"
+                                           VerticalAlignment="Center"/>
+							</Grid>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Стиль для квадратных кнопок с иконками (быстрые действия) -->
+		<Style x:Key="IconButtonStyle" TargetType="Button">
+			<Setter Property="Width" Value="120"/>
+			<Setter Property="Height" Value="110"/>
+			<Setter Property="Background" Value="{StaticResource MediumDarkBrush}"/>
+			<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12">
+							<StackPanel Orientation="Vertical"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+								<TextBlock Text="{TemplateBinding Tag}"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="32"
+                                           HorizontalAlignment="Center"
+                                           Foreground="{StaticResource BlueAccentBrush}"/>
+								<TextBlock Text="{TemplateBinding Content}"
+                                           FontSize="13"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,12,0,0"/>
+							</StackPanel>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+								<Setter Property="BorderBrush" Value="{StaticResource BlueAccentBrush}"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Стиль для акцентных кнопок -->
+		<Style x:Key="AccentButtonStyle" TargetType="Button">
+			<Setter Property="Background" Value="{StaticResource BlueAccentBrush}"/>
+			<Setter Property="Foreground" Value="{StaticResource WhiteBrush}"/>
+			<Setter Property="BorderBrush" Value="Transparent"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Padding" Value="15,8"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Cursor" Value="Hand"/>
+			<Setter Property="Template">
+				<Setter.Value>
+					<ControlTemplate TargetType="Button">
+						<Border Background="{TemplateBinding Background}"
+                                CornerRadius="8">
+							<ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+						</Border>
+						<ControlTemplate.Triggers>
+							<Trigger Property="IsMouseOver" Value="True">
+								<Setter Property="Background" Value="{StaticResource LightAccentBrush}"/>
+							</Trigger>
+						</ControlTemplate.Triggers>
+					</ControlTemplate>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Стиль для карточек информации -->
+		<Style x:Key="InfoCardStyle" TargetType="Border">
+			<Setter Property="Background" Value="{StaticResource MediumDarkBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="20"/>
+		</Style>
+
+		<!-- Стиль для карточек статистики -->
+		<Style x:Key="StatCardStyle" TargetType="Border">
+			<Setter Property="Background" Value="{StaticResource MediumDarkBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="20"/>
+			<Setter Property="Effect">
+				<Setter.Value>
+					<DropShadowEffect Color="#0F3460" BlurRadius="8" ShadowDepth="2" Opacity="0.3"/>
+				</Setter.Value>
+			</Setter>
+		</Style>
+
+		<!-- Стиль для карточки услуги/товара в карусели -->
+		<Style x:Key="CarouselCardStyle" TargetType="Border">
+			<Setter Property="Width" Value="180"/>
+			<Setter Property="Height" Value="200"/>
+			<Setter Property="Background" Value="{StaticResource MediumDarkBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Margin" Value="10,0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<!-- Стиль для разделителя -->
+		<Style x:Key="SeparatorStyle" TargetType="Rectangle">
+			<Setter Property="Fill" Value="{StaticResource AccentBrush}"/>
+			<Setter Property="Height" Value="1"/>
+			<Setter Property="Margin" Value="20,10"/>
+		</Style>
+
+		<!-- Стиль для панели меню -->
+		<Style x:Key="MenuPanelStyle" TargetType="Border">
+			<Setter Property="Background" Value="{StaticResource DarkBrush}"/>
+			<Setter Property="BorderBrush" Value="{StaticResource BlueAccentBrush}"/>
+			<Setter Property="BorderThickness" Value="2"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Width" Value="260"/>
+			<Setter Property="Effect">
+				<Setter.Value>
+					<DropShadowEffect Color="Black" BlurRadius="15" ShadowDepth="5" Opacity="0.5"/>
+				</Setter.Value>
+			</Setter>
+		</Style>
+	</Window.Resources>
+
+	<Grid>
+		<!-- Анимация для плавного появления/исчезновения меню -->
+		<Grid.Resources>
+			<Storyboard x:Key="ShowMenuStoryboard">
+				<DoubleAnimation Storyboard.TargetName="MainMenuPanel"
+                                 Storyboard.TargetProperty="Opacity"
+                                 From="0" To="1" Duration="0:0:0.2"/>
+				<ThicknessAnimation Storyboard.TargetName="MainMenuPanel"
+                                    Storyboard.TargetProperty="Margin"
+                                    From="-260,0,0,0" To="0,0,0,0" Duration="0:0:0.2"/>
+			</Storyboard>
+			<Storyboard x:Key="HideMenuStoryboard">
+				<DoubleAnimation Storyboard.TargetName="MainMenuPanel"
+                                 Storyboard.TargetProperty="Opacity"
+                                 From="1" To="0" Duration="0:0:0.2"/>
+				<ThicknessAnimation Storyboard.TargetName="MainMenuPanel"
+                                    Storyboard.TargetProperty="Margin"
+                                    From="0,0,0,0" To="-260,0,0,0" Duration="0:0:0.2"/>
+			</Storyboard>
+		</Grid.Resources>
+
+		<!-- Основной контейнер -->
+		<Border Background="{StaticResource DarkBrush}"
+                CornerRadius="20"
+                Padding="0">
+			<Border.Effect>
+				<DropShadowEffect Color="Black" 
+                                  Direction="270" 
+                                  ShadowDepth="10" 
+                                  Opacity="0.5"/>
+			</Border.Effect>
+
+			<Grid>
+				<!-- Кнопка-гамбургер -->
+				<ToggleButton x:Name="HamburgerButton"
+                              Style="{StaticResource HamburgerButtonStyle}"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Top"
+                              Margin="20,20,0,0" 
+							  
+							  />
+
+
+				<!-- Основное меню (панель, которая выезжает) -->
+				<Border x:Name="MainMenuPanel"
+                        Style="{StaticResource MenuPanelStyle}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Margin="-260,0,0,0"
+                        Opacity="0">
+					<Grid Margin="20,20,20,20">
+						<Grid.RowDefinitions>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="*"/>
+							<RowDefinition Height="Auto"/>
+						</Grid.RowDefinitions>
+
+						<!-- Логотип -->
+						<StackPanel Grid.Row="0"
+                                    Margin="0,0,0,20">
+							<Border Background="{StaticResource AccentBrush}"
+                                    CornerRadius="12"
+                                    Width="50"
+                                    Height="50"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,0,0,10">
+								<TextBlock Text="⚜️"
+                                           FontSize="28"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+							</Border>
+							<TextBlock Text="Bureau 3440"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource WhiteBrush}"
+                                       HorizontalAlignment="Center"/>
+						</StackPanel>
+
+						<!-- Информация о пользователе -->
+						<Border Grid.Row="1"
+                                Background="{StaticResource MediumDarkBrush}"
+                                CornerRadius="12"
+                                Padding="15"
+                                Margin="0,0,0,25">
+							<StackPanel>
+								<TextBlock Text="АДМИНИСТРАТОР"
+                                           FontSize="10"
+                                           Foreground="{StaticResource GrayBrush}"
+                                           Opacity="0.7"/>
+								<TextBlock x:Name="UserNameText"
+                                           Text="Степанов О.А"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource WhiteBrush}"
+                                           Margin="0,5,0,0"/>
+								<TextBlock x:Name="UserRoleText"
+                                           Text="Менеджер"
+                                           FontSize="11"
+                                           Foreground="{StaticResource BlueAccentBrush}"
+                                           Margin="0,5,0,0"/>
+							</StackPanel>
+						</Border>
+
+						<!-- Разделитель -->
+						<Rectangle Grid.Row="2"
+                                   Style="{StaticResource SeparatorStyle}"
+                                   Margin="0,0,0,15"/>
+
+						<!-- Основное меню с кнопками -->
+						<StackPanel Grid.Row="3">
+							<TextBlock Text="ОСНОВНОЕ МЕНЮ"
+                                       FontSize="11"
+                                       Foreground="{StaticResource GrayBrush}"
+                                       Margin="0,0,0,15"
+                                       Opacity="0.6"/>
+
+							<Button Content="Смены"
+                                    Tag="&#xE8E1;"
+                                    Style="{StaticResource DropdownMenuButtonStyle}"
+                                    Margin="0,5"
+                                    Click="MenuButton1_Click"/>
+
+							<Button Content="Заказы"
+                                    Tag="&#xE77B;"
+                                    Style="{StaticResource DropdownMenuButtonStyle}"
+                                    Margin="0,5"
+                                    Click="MenuButton2_Click"/>
+
+							<Button Content="Поставки"
+                                    Tag="&#xE8F9;"
+                                    Style="{StaticResource DropdownMenuButtonStyle}"
+                                    Margin="0,5"
+                                    Click="MenuButton3_Click"/>
+
+							<Button Content="Выполнено"
+                                    Tag="&#xE9D2;"
+                                    Style="{StaticResource DropdownMenuButtonStyle}"
+                                    Margin="0,5"
+                                    Click="MenuButton4_Click"/>
+						</StackPanel>
+
+						<!-- Разделитель -->
+						<Rectangle Grid.Row="4"
+                                   Style="{StaticResource SeparatorStyle}"
+                                   Margin="0,20,0,15"/>
+
+						<!-- Кнопка выхода -->
+						<Button Grid.Row="5"
+                                Content="Выход"
+                                Tag="&#xE711;"
+                                Style="{StaticResource DropdownMenuButtonStyle}"
+                                Click="CloseeButton_Click"/>
+					</Grid>
+				</Border>
+
+				<!-- Основное содержимое -->
+				<ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              Background="Transparent">
+					<Grid Margin="80,30,30,30">
+						<Grid.RowDefinitions>
+							<RowDefinition Height="60"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+							<RowDefinition Height="Auto"/>
+						</Grid.RowDefinitions>
+
+						<!-- Верхняя панель с заголовком и датой -->
+						<Grid Grid.Row="0">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="280"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="110"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="110"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="110"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="110"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="100"/>
+								<ColumnDefinition Width="150"/>
+							</Grid.ColumnDefinitions>
+
+							<TextBlock Grid.Column="0"
+                                       Text="Панель управления"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource WhiteBrush}"
+                                       VerticalAlignment="Center"/>
+
+							<Button  Name="Заказы" Grid.Column="2" Tag="&#xE8E1;" Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5"  Width="110" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center" Click="ZakaziButton_Click"/>
+							<Button  Name="Клиенты" Tag="&#xE77B;" Grid.Column="4"  Style="{StaticResource MenuButtonStyle}" Margin="0,0,0,5" Width="110" Height="50" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+							<Button  Name="Поставки" Grid.Column="6" Tag="&#xE8F9;" Style="{StaticResource MenuButtonStyle}"  Height="50" Margin="0,0,0,5" Width="110" HorizontalAlignment="Center" VerticalAlignment="Center" Click="PostavkiButton_Click"/>
+
+							<Button  Name="Выполненно" Grid.Column="8" Tag="&#xE9D2;" Style="{StaticResource MenuButtonStyle}"  Height="50" Margin="0,0,0,5" Width="110" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+							<StackPanel Grid.Column="11"
+                                        Orientation="Horizontal">
+								<TextBlock x:Name="CurrentDateText"
+                                           Text="1 апреля 2026"
+                                           FontSize="14"
+                                           Foreground="{StaticResource GrayBrush}"
+                                           VerticalAlignment="Center"/>
+								<Button Content="&#xE10F;"
+                                        FontFamily="Segoe MDL2 Assets"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Foreground="{StaticResource BlueAccentBrush}"
+                                        FontSize="18"
+                                        Margin="20,0,0,0"
+                                        Cursor="Hand"
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        Width="40"
+                                        Height="40"
+                                        Padding="0"
+                                        Click="AuthoButton_Click"/>
+							</StackPanel>
+						</Grid>
+
+						<!-- Карточки со статистикой -->
+						<Grid Grid.Row="1"
+                              Margin="0,20,0,30">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="20"/>
+								<ColumnDefinition Width="*"/>
+							</Grid.ColumnDefinitions>
+
+							<Border Grid.Column="0"
+                                    Style="{StaticResource StatCardStyle}">
+								<StackPanel>
+									<TextBlock Text="Новые Материалы"
+                                               FontSize="14"
+                                               Foreground="{StaticResource GrayBrush}"/>
+									<TextBlock x:Name="ProductsCountText"
+                                               Text="TPU-95A"
+                                               FontSize="32"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource WhiteBrush}"
+                                               Margin="0,10,0,5"/>
+									<TextBlock Text="Kingroon"
+                                               FontSize="11"
+                                               Foreground="{StaticResource BlueAccentBrush}"/>
+								</StackPanel>
+							</Border>
+
+							<Border Grid.Column="2"
+                                    Style="{StaticResource StatCardStyle}">
+								<StackPanel>
+									<TextBlock Text="Всего 3D Моделей"
+                                               FontSize="14"
+                                               Foreground="{StaticResource GrayBrush}"/>
+									<TextBlock x:Name="CustomersCountText"
+                                               Text="10398"
+                                               FontSize="32"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource WhiteBrush}"
+                                               Margin="0,10,0,5"/>
+									<TextBlock Text="+2496 за месяц"
+                                               FontSize="11"
+                                               Foreground="{StaticResource BlueAccentBrush}"/>
+								</StackPanel>
+							</Border>
+
+							<Border Grid.Column="4"
+                                    Style="{StaticResource StatCardStyle}">
+								<StackPanel>
+									<TextBlock Text="Всего заказов в месяц"
+                                               FontSize="14"
+                                               Foreground="{StaticResource GrayBrush}"/>
+									<TextBlock x:Name="OrdersCountText"
+                                               Text="2760"
+                                               FontSize="32"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource WhiteBrush}"
+                                               Margin="0,10,0,5"/>
+									<TextBlock Text="+487 ед. за месяц"
+                                               FontSize="11"
+                                               Foreground="{StaticResource BlueAccentBrush}"/>
+								</StackPanel>
+							</Border>
+
+							<Border Grid.Column="6"
+                                    Style="{StaticResource StatCardStyle}">
+								<StackPanel>
+									<TextBlock Text="Общая выручка за 3 месяца"
+                                               FontSize="14"
+                                               Foreground="{StaticResource GrayBrush}"/>
+									<TextBlock x:Name="RevenueText"
+                                               Text="4 530 540 ₽"
+                                               FontSize="32"
+                                               FontWeight="Bold"
+                                               Foreground="{StaticResource WhiteBrush}"
+                                               Margin="0,10,0,5"/>
+									<TextBlock Text="+24.8%"
+                                               FontSize="11"
+                                               Foreground="{StaticResource BlueAccentBrush}"/>
+								</StackPanel>
+							</Border>
+						</Grid>
+
+						<!-- Быстрые действия -->
+						<StackPanel Grid.Row="2"
+                                    Margin="0,0,0,30">
+							<TextBlock Text="Быстрые действия"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource WhiteBrush}"
+                                       Margin="0,0,0,15"/>
+
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="20"/>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="20"/>
+									<ColumnDefinition Width="*"/>
+
+								</Grid.ColumnDefinitions>
+
+								<Button Grid.Column="0"
+                                        Content="Новый материал"
+                                        Tag="&#xE710;"
+                                        Style="{StaticResource IconButtonStyle}"
+										Click="TovarButton_Click"/>
+
+								<Button Grid.Column="2"
+                                        Content="Новый клиент"
+                                        Tag="&#xE77B;"
+                                        Style="{StaticResource IconButtonStyle}"
+										Click="KlientButton_Click"/>
+
+								<Button Grid.Column="4"
+                                        Content="Новый заказ"
+                                        Tag="&#xE8F9;"
+                                        Style="{StaticResource IconButtonStyle}"
+										Click="ZakazButton_Click"/>
+
+
+							</Grid>
+						</StackPanel>
+
+						<!-- Заказы -->
+						<StackPanel Grid.Row="3"
+                                    Margin="0,0,0,30">
+							<Grid Margin="0,0,0,15">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+
+								<TextBlock Grid.Column="0"
+                                           Text="Заказы и услуги"
+                                           FontSize="18"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource WhiteBrush}"/>
+
+								<Button Grid.Column="1"
+                                        Content="Показать все ▼"
+                                        Style="{StaticResource AccentButtonStyle}"
+                                        x:Name="ShowOrdersButton"
+                                        Click="ShowOrdersButton_Click"/>
+							</Grid>
+
+							<Border Style="{StaticResource InfoCardStyle}"
+                                    Padding="0">
+								<ListView x:Name="OrdersListView"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                          Height="Auto">
+									<ListView.ItemTemplate>
+										<DataTemplate>
+											<Border BorderBrush="{StaticResource AccentBrush}"
+                                                    BorderThickness="0,0,0,1"
+                                                    Padding="15,12">
+												<Grid>
+													<Grid.ColumnDefinitions>
+														<ColumnDefinition Width="100"/>
+														<ColumnDefinition Width="200"/>
+														<ColumnDefinition Width="150"/>
+														<ColumnDefinition Width="150"/>
+														<ColumnDefinition Width="100"/>
+													</Grid.ColumnDefinitions>
+
+													<TextBlock Grid.Column="0"
+                                                               Text="{Binding OrderNumber}"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource WhiteBrush}"/>
+													<TextBlock Grid.Column="1"
+                                                               Text="{Binding CustomerName}"
+                                                               Foreground="{StaticResource LightGrayBrush}"/>
+													<TextBlock Grid.Column="2"
+                                                               Text="{Binding Date}"
+                                                               Foreground="{StaticResource GrayBrush}"/>
+													<TextBlock Grid.Column="3"
+                                                               Text="{Binding Amount}"
+                                                               Foreground="{StaticResource BlueAccentBrush}"/>
+													<Border Grid.Column="4"
+                                                            Background="{StaticResource BlueAccentBrush}"
+                                                            CornerRadius="12"
+                                                            Padding="8,4"
+                                                            Width="80">
+														<TextBlock Text="{Binding Status}"
+                                                                   FontSize="11"
+                                                                   HorizontalAlignment="Center"
+                                                                   Foreground="{StaticResource WhiteBrush}"/>
+													</Border>
+												</Grid>
+											</Border>
+										</DataTemplate>
+									</ListView.ItemTemplate>
+								</ListView>
+							</Border>
+						</StackPanel>
+
+						<!-- Популярные услуги и товары -->
+						<StackPanel Grid.Row="4"
+                                    Margin="0,0,0,20">
+							<TextBlock Text="Популярные услуги 3D печати"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource WhiteBrush}"
+                                       Margin="0,0,0,15"/>
+
+							<ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled"
+                                          Height="220"
+                                          Margin="0,0,0,20">
+								<StackPanel Orientation="Horizontal">
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="🖨️" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="3D печать пластиком" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 500 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.9" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="🔧" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="3D моделирование" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 2000 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.8" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="🏺" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="Смоляная печать" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 800 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.7" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="🎨" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="Пост-обработка" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 300 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.9" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="📐" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="3D сканирование" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 1500 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.8" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<TextBlock Text="🏭" FontSize="48" HorizontalAlignment="Center"/>
+											<TextBlock Text="Прототипирование" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="от 3000 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.9" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+								</StackPanel>
+							</ScrollViewer>
+
+							<TextBlock Text="Популярные товары"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource WhiteBrush}"
+                                       Margin="0,20,0,15"/>
+
+							<ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled"
+                                          Height="220">
+								<StackPanel Orientation="Horizontal">
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\060526-StarWars-DarthVader-Sculpt-Image-001.jpg" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Фигурка Дарт Вейдера" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="15 000 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.9" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\3д фото для меню1.jpg" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Светильник Череп WH40K" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="10 000 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.8" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\DSC07124-1.jpg" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Кухонный светильник" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="1500 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.7" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\Screenshot-2026-03-19-at-3.13.00 PM.png" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Брелок в виде глаза дракона" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="1000 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.9" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}" Cursor="Hand">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\Slat-Lamp_DukeDoks_21.jpg" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Настольная лампа" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="2500 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.8" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+									<Border Style="{StaticResource CarouselCardStyle}">
+										<StackPanel Margin="15">
+											<Rectangle Height="80" Width="120" HorizontalAlignment="Center">
+												<Rectangle.Fill>
+													<ImageBrush ImageSource="C:\Users\1\source\repos\Bureau3440_1\Bureau3440_1\Image\3д фдм2.jpg" TileMode="None" Stretch="UniformToFill"/>
+												</Rectangle.Fill>
+											</Rectangle>
+											<TextBlock Text="Горшок для растений" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WhiteBrush}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,15,0,5"/>
+											<TextBlock Text="850 ₽" FontSize="12" Foreground="{StaticResource BlueAccentBrush}" HorizontalAlignment="Center"/>
+											<TextBlock Text="⭐ 4.7" FontSize="11" Foreground="{StaticResource GrayBrush}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+										</StackPanel>
+									</Border>
+								</StackPanel>
+							</ScrollViewer>
+						</StackPanel>
+					</Grid>
+				</ScrollViewer>
+			</Grid>
+		</Border>
+	</Grid>
+</Window>
